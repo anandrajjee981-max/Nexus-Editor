@@ -1,0 +1,68 @@
+// global.scss
+$surface-lowest: #0e0e0e;
+$surface: #131313;
+$surface-container-low: #1c1b1b;
+$surface-container-high: #2a2a2a;
+$outline-variant: #424754;
+$on-surface: #e5e2e1;
+$on-surface-variant: #c2c6d6;
+$primary-link: #adc6ff;
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body, html {
+  background-color: $surface-lowest;
+  color: $on-surface;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+}
+
+// Shell container boundaries
+.nexus-app-container {
+  display: flex;
+  flex-direction: column;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.nexus-main-shell {
+  display: flex;
+  flex: 1;
+  width: 100%;
+  height: calc(100vh - 48px);
+  overflow: hidden;
+}
+
+// Right Main Viewport
+.main-viewport-content {
+  flex: 1;
+  height: 100%;
+  position: relative;
+  overflow: hidden;
+  background-color: #111;
+
+  .view-layer {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+
+    &.visible {
+      display: block;
+      z-index: 2;
+    }
+    &.hidden {
+      display: none;
+      z-index: 1;
+    }
+  }
+}

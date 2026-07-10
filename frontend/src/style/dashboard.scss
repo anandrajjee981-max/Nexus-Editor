@@ -1,0 +1,112 @@
+// dashboard.scss
+$surface: #131313;
+$surface-container-low: #1c1b1b;
+$surface-container-high: #2a2a2a;
+$outline-variant: #424754;
+$on-surface: #e5e2e1;
+$on-surface-variant: #c2c6d6;
+$tertiary: #4edea3;
+
+.dashboard-wrapper {
+  padding: 32px;
+  background-color: $surface;
+  height: calc(100vh - 48px);
+  overflow-y: auto;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+
+  .dash-header {
+    h1 { font-size: 28px; font-weight: 700; color: $on-surface; margin: 0; }
+    p { font-size: 14px; color: rgba($on-surface-variant, 0.6); margin-top: 4px; }
+    .text-accent { color: $tertiary; font-weight: 500; }
+  }
+
+  .dashboard-grid-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    width: 100%;
+
+    &.two-columns {
+      grid-template-columns: 2fr 1fr;
+    }
+  }
+
+  // Premium Grid UI Blocks layout configurations
+  .premium-card {
+    background-color: $surface-container-low;
+    border: 1px solid $outline-variant;
+    border-radius: 12px;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+
+    h3 { font-size: 11px; font-weight: 600; color: rgba($on-surface-variant, 0.5); letter-spacing: 0.8px; margin: 0 0 16px 0; }
+  }
+
+  // Radial Circle Scoring Mockup styles
+  .radial-progress-mock {
+    position: relative;
+    width: 100px; height: 100px;
+    align-self: center;
+    margin: 10px 0;
+
+    .circular-chart { fill: none; stroke-width: 2.8; }
+    .circle-bg { stroke: $surface-container-high; }
+    .circle { stroke: #adc6ff; stroke-linecap: round; }
+    .percentage { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); color: $on-surface; font-weight: 700; font-size: 18px; }
+  }
+
+  .insight-quote { font-style: italic; font-size: 14px; color: $on-surface; line-height: 1.5; border-left: 3px solid $tertiary; padding-left: 12px; margin: 8px 0; }
+  .insight-subtext { font-size: 12px; color: rgba($on-surface-variant, 0.5); font-family: monospace; }
+
+  // Vulnerability indicators status bar
+  .alert-card {
+    .card-top { display: flex; justify-content: space-between; align-items: flex-start; }
+    .secure-badge { background: rgba($tertiary, 0.1); color: $tertiary; font-size: 11px; padding: 2px 8px; border-radius: 4px; font-weight: 600; }
+    .big-stat { font-size: 48px; font-weight: 700; color: $on-surface; margin: auto 0; }
+    .secure-progress-bar {
+      height: 4px; background: $surface-container-high; border-radius: 2px; width: 100%; margin-top: auto;
+      .fill { height: 100%; width: 100%; background: $tertiary; border-radius: 2px; }
+    }
+  }
+
+  // Web Vitals bar layout blocks styling
+  .bar-graph-mock {
+    display: flex; gap: 8px; align-items: flex-end; height: 60px; margin-top: auto;
+    .bar { flex: 1; background-color: rgba($tertiary, 0.4); border-radius: 4px 4px 0 0; transition: background 0.2s; &:last-child { background: $tertiary; } }
+  }
+  .rating-title { font-size: 22px; font-weight: 700; color: $on-surface; }
+  .perf-ms { font-size: 14px; color: $tertiary; font-weight: 600; small { color: rgba($on-surface-variant, 0.5); font-weight: 400; } }
+
+  .docs-percentage { font-size: 42px; font-weight: 700; color: $on-surface; margin: 12px 0; }
+  .docs-footer-meta { display: flex; justify-content: space-between; font-size: 12px; color: rgba($on-surface-variant, 0.5); .accent-growth { color: #adc6ff; } }
+
+  // GitHub style contribution grids matrix structure rule
+  .git-activity-card {
+    .git-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; h3 { margin: 0; } }
+    .git-meta-tags { display: flex; gap: 16px; font-size: 12px; color: $on-surface-variant; }
+    
+    .git-grid-container {
+      display: grid;
+      grid-template-columns: repeat(30, 1fr);
+      grid-auto-rows: 12px;
+      gap: 4px;
+      width: 100%;
+
+      .git-block {
+        background-color: #1e1e1e;
+        border-radius: 2px;
+        height: 12px;
+
+        &.fill-none { background-color: #1a1a1a; }
+        &.fill-low { background-color: rgba($tertiary, 0.2); }
+        &.fill-medium { background-color: rgba($tertiary, 0.5); }
+        &.fill-high { background-color: $tertiary; }
+      }
+    }
+  }
+}

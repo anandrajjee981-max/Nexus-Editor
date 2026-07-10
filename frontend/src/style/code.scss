@@ -1,0 +1,76 @@
+// code.scss
+
+$surface: #131313;
+$surface-low: #1c1b1b;
+$outline-variant: #424754;
+$on-surface: #e5e2e1;
+$on-surface-variant: #c2c6d6;
+
+// Main Parent Shell Layout
+.code-area-container {
+  display: flex;
+  flex-direction: row; // <-- Isse Sidebar left jayega aur Right side content right mein!
+  width: 100vw;
+  height: 100vh;
+  background-color: $surface;
+  overflow: hidden;
+
+  // Sidebar dynamic size handle karega automatically (240px width)
+  .nexus-sidebar {
+    flex-shrink: 0; 
+  }
+
+  // Right Side wrapper containing Tabs + Breadcrumbs + Editor
+  .main-content-wrapper {
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1; // Bachi hui completely horizontal width space ye le lega
+    height: 100%;
+    overflow: hidden;
+    background-color: $surface;
+
+    .tabs-bar {
+      display: flex;
+      background-color: $surface-low;
+      border-bottom: 1px solid $outline-variant;
+      height: 40px;
+      align-items: flex-end;
+
+      .tab-item {
+        display: flex;
+        align-items: center;
+        padding: 0 16px;
+        height: 36px;
+        color: $on-surface-variant;
+        border-right: 1px solid $outline-variant;
+        cursor: pointer;
+        font-size: 13px;
+        gap: 8px;
+
+        &.active {
+          background-color: $surface;
+          color: $on-surface;
+          border-top: 2px solid #4edea3;
+          height: 40px;
+          margin-bottom: -1px;
+        }
+      }
+    }
+
+    .breadcrumb-bar {
+      background-color: $surface;
+      padding: 8px 16px;
+      font-size: 12px;
+      color: $on-surface-variant;
+      border-bottom: 1px solid rgba($outline-variant, 0.4);
+    }
+
+    .editor-wrapper {
+      flex-grow: 1;
+      width: 100%;
+      height: 100%; // Infinite wrapper layout constraints matching monaco bounds
+      background-color: $surface;
+      position: relative;
+    }
+  }
+}

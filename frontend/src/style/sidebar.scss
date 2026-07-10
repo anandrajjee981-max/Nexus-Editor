@@ -1,0 +1,131 @@
+// sidebar.scss
+@import './mainlayout.scss';
+
+.activity-bar-column {
+  width: 48px;
+  height: 100%;
+  background-color: $surface-lowest;
+  border-right: 1px solid rgba($outline-variant, 0.4);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 12px 0;
+  flex-shrink: 0;
+
+  .top-icons, .bottom-icons {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    width: 100%;
+  }
+
+  .activity-icon-btn {
+    background: none;
+    border: none;
+    color: rgba($on-surface-variant, 0.4);
+    cursor: pointer;
+    padding: 10px 0;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    transition: color 0.12s;
+
+    &:hover { color: $on-surface; }
+    &.active { 
+      color: $primary-link; 
+      &::before { content: ''; position: absolute; left: 0; top: 25%; height: 50%; width: 3px; background: $primary-link; }
+    }
+  }
+}
+
+.primary-sidebar-column {
+  width: 240px;
+  height: 100%;
+  border-right: 1px solid $outline-variant;
+  background-color: $surface;
+  flex-shrink: 0;
+  overflow-y: auto;
+
+  // State A: File View UI 
+  .workspace-file-view {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+
+    .panel-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 14px;
+      .title { font-size: 11px; font-weight: 600; color: rgba($on-surface-variant, 0.6); letter-spacing: 0.5px; }
+      .more-btn { background: none; border: none; color: $on-surface-variant; cursor: pointer; }
+    }
+
+    .accordion-trigger {
+      display: flex;
+      align-items: center;
+      padding: 6px 14px;
+      font-size: 11px;
+      font-weight: 700;
+      color: $on-surface;
+      gap: 6px;
+
+      .file-making-tools {
+        margin-left: auto;
+        display: flex;
+        gap: 8px;
+        color: rgba($on-surface-variant, 0.6);
+        svg { cursor: pointer; &:hover { color: $on-surface; } }
+      }
+    }
+
+    .tree-container {
+      display: flex;
+      flex-direction: column;
+      margin-top: 4px;
+
+      .tree-row {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 6px 18px;
+        font-size: 13px;
+        color: $on-surface-variant;
+        cursor: pointer;
+        &:hover { background: rgba($surface-container-low, 0.5); }
+        &.active-file { background: $surface-container-high; color: $on-surface; svg { color: $primary-link; } }
+        &.indent-1 { padding-left: 30px; }
+        &.indent-2 { padding-left: 44px; }
+      }
+    }
+  }
+
+  // State B: Project Layout Text Menu
+  .project-menu-view {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    padding: 16px 12px;
+
+    .profile-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 0 4px;
+      .avatar { width: 30px; height: 30px; background: #4d8eff; color: #002e6a; display: flex; align-items: center; justify-content: center; font-weight: bold; border-radius: 4px; font-size: 12px; }
+      .meta { display: flex; flex-direction: column; .name { color: $on-surface; font-weight: 600; font-size: 13px; } .tag { color: rgba($on-surface-variant, 0.4); font-size: 10px; } }
+    }
+
+    .text-links-list { display: flex; flex-direction: column; gap: 4px; flex: 1; margin-top: 16px; }
+    .text-nav-item {
+      display: flex; align-items: center; gap: 10px; background: none; border: none; padding: 8px 12px;
+      border-radius: 6px; color: $on-surface-variant; font-size: 13px; text-align: left; cursor: pointer; width: 100%;
+      &:hover { background: rgba($surface-container-low, 0.6); color: $on-surface; }
+      &.active { background: $surface-container-high; color: $on-surface; font-weight: 500; }
+    }
+    .footer-links { margin-top: auto; display: flex; flex-direction: column; gap: 4px; }
+    .menu-divider { border: 0; border-top: 1px solid rgba($outline-variant, 0.4); margin: 8px 0; }
+  }
+}

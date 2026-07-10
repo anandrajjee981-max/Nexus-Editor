@@ -1,0 +1,186 @@
+// navbar.scss
+
+// Core Premium Dark Theme Tokens
+$surface-lowest: #0e0e0e;
+$surface: #131313;
+$surface-container-low: #1c1b1b;
+$surface-container-high: #2a2a2a;
+$outline-variant: #424754;
+$on-surface: #e5e2e1;
+$on-surface-variant: #c2c6d6;
+$primary-link: #adc6ff; // Blue active link highlight from Photo 1 & 2
+$accent-ai: #4d8eff;    // AI Button solid theme color
+$on-accent-ai: #002e6a;
+
+.global-navbar {
+  width: 100%;
+  height: 48px;
+  background-color: $surface;
+  border-bottom: 1px solid $outline-variant;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 16px;
+  box-sizing: border-box;
+  flex-shrink: 0; // Taaki layout flex space compress na kare
+  user-select: none;
+
+  // 1. LEFT SIDE: Brand Name + Tabs Shifting links
+  .left-meta {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+
+    .brand-title {
+      font-weight: 700;
+      color: $on-surface;
+      font-size: 15px;
+      letter-spacing: -0.2px;
+    }
+
+    .tab-links {
+      display: flex;
+      gap: 8px;
+
+      .nav-tab {
+        background: none;
+        border: none;
+        color: rgba($on-surface-variant, 0.6);
+        font-size: 13px;
+        font-weight: 400;
+        cursor: pointer;
+        padding: 6px 12px;
+        border-radius: 4px;
+        transition: all 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+
+        &:hover {
+          color: $on-surface;
+          background-color: rgba($surface-container-low, 0.6);
+        }
+
+        // Active State Link shifting layout style (Photo 2)
+        &.active {
+          color: $primary-link;
+          background-color: rgba($primary-link, 0.08); // Subtle container blue tint
+          font-weight: 500;
+        }
+      }
+    }
+  }
+
+  // 2. RIGHT SIDE: Search Engine, AI Button, Profile utilities
+  .right-meta {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+
+    // Search Box Container
+    .search-box {
+      display: flex;
+      align-items: center;
+      background-color: $surface-lowest;
+      border: 1px solid $outline-variant;
+      border-radius: 6px;
+      padding: 4px 10px;
+      gap: 8px;
+      width: 260px;
+      height: 28px;
+      box-sizing: border-box;
+      transition: border-color 0.15s ease;
+
+      svg {
+        color: rgba($on-surface-variant, 0.4);
+        flex-shrink: 0;
+      }
+
+      input {
+        background: none;
+        border: none;
+        color: $on-surface;
+        font-size: 12px;
+        width: 100%;
+        outline: none;
+
+        &::placeholder {
+          color: rgba($on-surface-variant, 0.4);
+        }
+      }
+
+      kbd {
+        background-color: rgba($surface-container-high, 0.5);
+        color: rgba($on-surface-variant, 0.5);
+        font-size: 10px;
+        padding: 1px 5px;
+        border-radius: 4px;
+        font-family: monospace;
+        border: 1px solid rgba($outline-variant, 0.5);
+      }
+
+      &:focus-within {
+        border-color: rgba($primary-link, 0.6);
+      }
+    }
+
+    // High Contrast AI Pill Button
+    .ai-cmd-btn {
+      background-color: $accent-ai;
+      color: $on-accent-ai;
+      border: none;
+      padding: 0 12px;
+      height: 28px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: opacity 0.15s ease;
+
+      &:hover {
+        opacity: 0.9;
+        box-shadow: 0 0 12px rgba($accent-ai, 0.2);
+      }
+    }
+
+    // Icon Actions (Bell/Notification)
+    .icon-bell {
+      background: none;
+      border: none;
+      color: $on-surface-variant;
+      cursor: pointer;
+      padding: 6px;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color 0.15s;
+
+      &:hover {
+        background-color: $surface-container-low;
+        color: $on-surface;
+      }
+    }
+
+    // Avatar Icon Utility
+    .profile-circle {
+      width: 26px;
+      height: 26px;
+      background-color: $surface-container-high;
+      border: 1px solid $outline-variant;
+      color: $on-surface-variant;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      overflow: hidden;
+      transition: border-color 0.15s;
+
+      &:hover {
+        border-color: $on-surface;
+        color: $on-surface;
+      }
+    }
+  }
+}
