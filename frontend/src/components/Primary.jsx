@@ -4,13 +4,19 @@ import ProjectMenu from './ProjectMenu';
 import '../style/sidebar.scss';
 
 const PrimarySidebar = ({ activeTab, setActiveTab, menuItems }) => {
+  // Pure Editor view: Sirf Folder directory dikhao
+  if (activeTab === 'Workspace') {
+    return (
+      <div className="primary-sidebar-column">
+        <FileTree />
+      </div>
+    );
+  }
+
+  // Dashboard / Explorer view: Text links aur navigation menu dikhao
   return (
     <div className="primary-sidebar-column">
-      {activeTab === 'Workspace' ? (
-        <FileTree />
-      ) : (
-        <ProjectMenu menuItems={menuItems} activeTab={activeTab} setActiveTab={setActiveTab} />
-      )}
+      <ProjectMenu menuItems={menuItems} activeTab={activeTab} setActiveTab={setActiveTab} />
     </div>
   );
 };

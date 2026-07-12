@@ -12,16 +12,17 @@ const ProjectMenu = ({ menuItems, activeTab, setActiveTab }) => {
         </div>
       </div>
       <hr className="menu-divider" />
+      
       <div className="text-links-list">
         {menuItems.map((item) => {
-          const Icon = item.icon;
+          // CRITICAL FIX: Menu items ke text links ke aage se icon rendering hata di 
+          // Taaki left navigation strip ke sath duplicate glitch na ho
           return (
             <button 
               key={item.id}
               className={`text-nav-item ${activeTab === item.id ? 'active' : ''}`}
               onClick={() => setActiveTab(item.id)}
             >
-              <Icon size={16} />
               <span className="label">{item.label}</span>
             </button>
           );
@@ -30,14 +31,14 @@ const ProjectMenu = ({ menuItems, activeTab, setActiveTab }) => {
           className={`text-nav-item ${activeTab === 'Settings' ? 'active' : ''}`}
           onClick={() => setActiveTab('Settings')}
         >
-          <Settings size={16} />
           <span className="label">Settings</span>
         </button>
       </div>
+
       <div className="footer-links">
         <hr className="menu-divider" />
-        <button className="text-nav-item"><HelpCircle size={16} /> <span className="label">Help</span></button>
-        <button className="text-nav-item"><MessageSquare size={16} /> <span className="label">Feedback</span></button>
+        <button className="text-nav-item"><span className="label">Help</span></button>
+        <button className="text-nav-item"><span className="label">Feedback</span></button>
       </div>
     </div>
   );

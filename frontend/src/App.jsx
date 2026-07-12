@@ -8,6 +8,7 @@ import CodeArea from './components/Code';
 import './style/global.scss';
 
 const App = () => {
+  // Shuruat mein 'Workspace' (Code View) active rakhenge
   const [activeTab, setActiveTab] = useState('Workspace');
   const [topNav, setTopNav] = useState('Project');
 
@@ -21,26 +22,34 @@ const App = () => {
     { id: 'Recruiter Review', label: 'Recruiter Review', icon: ShieldCheck },
   ];
 
-  return (
-    <div className="nexus-app-container">
-      <Navbar topNav={topNav} setTopNav={setTopNav} />
+  // LOGIC: Jab 'Workspace' (Pure Code Editor mode) khula ho, 
+  // tab left ki patli strip (ActivityBar) ko hide rakhenge taaki do-do icons na dikhein.
+  // Jab user Explorer click karega ya kisi aur tab par jayega, tab strip wapas aa jayegi.
+  const showActivityBar = activeTab !== 'Workspace';
 
-      <div className="nexus-main-shell">
-        <ActivityBar menuItems={menuItems} activeTab={activeTab} setActiveTab={setActiveTab} />
-        
-        <PrimarySidebar menuItems={menuItems} activeTab={activeTab} setActiveTab={setActiveTab} />
+return (
+  <div className="nexus-app-container">
+    <Navbar topNav={topNav} setTopNav={setTopNav} />
 
-        <div className="main-viewport-content">
-          <div className={`view-layer ${activeTab !== 'Workspace' ? 'visible' : 'hidden'}`}>
-            <DashboardView />
-          </div>
-          <div className={`view-layer ${activeTab === 'Workspace' ? 'visible' : 'hidden'}`}>
-            <CodeArea />
-          </div>
+    <div className="nexus-main-shell">
+      {/* 1. Hamesha sabse pehle ActivityBar hona chahiye bina kisi condition ke */}
+      <ActivityBar menuItems={menuItems} activeTab={activeTab} setActiveTab={setActiveTab} />
+      
+      {/* 2. Uske baad dynamic sidebar */}
+      <PrimarySidebar menuItems={menuItems} activeTab={activeTab} setActiveTab={setActiveTab} />
+
+      {/* 3. Main content viewport */}
+      <div className="main-viewport-content">
+        <div className={`view-layer ${activeTab !== 'Workspace' ? 'visible' : 'hidden'}`}>
+          <DashboardView />
+        </div>
+        <div className={`view-layer ${activeTab === 'Workspace' ? 'visible' : 'hidden'}`}>
+          <CodeArea />
         </div>
       </div>
     </div>
-  );
+  </div>
+);
 };
 
 export default App;

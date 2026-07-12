@@ -2,27 +2,29 @@
 @import './mainlayout.scss';
 
 .activity-bar-column {
-  width: 48px;
+  width: 48px !important; // Size lock karne ke liye
+  min-width: 48px !important; 
   height: 100%;
-  background-color: $surface-lowest;
-  border-right: 1px solid rgba($outline-variant, 0.4);
-  display: flex;
+  background-color: #0e0e0e; // surface-lowest
+  border-right: 1px solid rgba(66, 71, 84, 0.4);
+  display: flex !important; // Force flex layout
   flex-direction: column;
   justify-content: space-between;
   padding: 12px 0;
-  flex-shrink: 0;
+  flex-shrink: 0 !important; // Kisi bhi haal mein squeeze na ho
 
   .top-icons, .bottom-icons {
     display: flex;
     flex-direction: column;
     gap: 14px;
     width: 100%;
+    align-items: center; // Icons center mein rahein
   }
 
   .activity-icon-btn {
     background: none;
     border: none;
-    color: rgba($on-surface-variant, 0.4);
+    color: rgba(194, 198, 214, 0.4);
     cursor: pointer;
     padding: 10px 0;
     width: 100%;
@@ -32,14 +34,13 @@
     position: relative;
     transition: color 0.12s;
 
-    &:hover { color: $on-surface; }
+    &:hover { color: #e5e2e1; }
     &.active { 
-      color: $primary-link; 
-      &::before { content: ''; position: absolute; left: 0; top: 25%; height: 50%; width: 3px; background: $primary-link; }
+      color: #adc6ff; 
+      &::before { content: ''; position: absolute; left: 0; top: 25%; height: 50%; width: 3px; background: #adc6ff; }
     }
   }
 }
-
 .primary-sidebar-column {
   width: 240px;
   height: 100%;
